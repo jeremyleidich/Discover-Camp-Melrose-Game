@@ -20,6 +20,7 @@ jobs:
       - name: Unzip game files to root
         run: |
           unzip -o "project-files (1).zip"
+          if [ -d project-files ]; then cp -rf project-files/. . && rm -rf project-files; fi
           ls -la
       - run: npm install
       - run: npm run build
