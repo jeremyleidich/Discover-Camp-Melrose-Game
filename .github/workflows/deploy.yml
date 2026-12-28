@@ -17,7 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: unzip -o "project-files (1).zip"
+      - name: Unzip game files to root
+        run: |
+          unzip -o "project-files (1).zip"
+          ls -la
       - run: npm install
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
